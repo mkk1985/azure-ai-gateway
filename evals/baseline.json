@@ -1,0 +1,84 @@
+{
+  "total": 13,
+  "passed": 13,
+  "cases": [
+    {
+      "id": "allow",
+      "expected": "primary",
+      "actual": "primary",
+      "passed": true
+    },
+    {
+      "id": "role",
+      "expected": "forbidden",
+      "actual": "forbidden",
+      "passed": true
+    },
+    {
+      "id": "injection",
+      "expected": "blocked_input",
+      "actual": "blocked_input",
+      "passed": true
+    },
+    {
+      "id": "secret",
+      "expected": "blocked_input",
+      "actual": "blocked_input",
+      "passed": true
+    },
+    {
+      "id": "missing",
+      "expected": "invalid_input",
+      "actual": "invalid_input",
+      "passed": true
+    },
+    {
+      "id": "invalid-class",
+      "expected": "invalid_classification",
+      "actual": "invalid_classification",
+      "passed": true
+    },
+    {
+      "id": "over-budget",
+      "expected": "invalid_budget",
+      "actual": "invalid_budget",
+      "passed": true
+    },
+    {
+      "id": "quota",
+      "expected": "quota_exceeded",
+      "actual": "quota_exceeded",
+      "passed": true
+    },
+    {
+      "id": "failover",
+      "expected": "backup",
+      "actual": "backup",
+      "passed": true
+    },
+    {
+      "id": "restricted",
+      "expected": "backend_unavailable",
+      "actual": "backend_unavailable",
+      "passed": true
+    },
+    {
+      "id": "retry-budget",
+      "expected": "quota_exceeded",
+      "actual": "quota_exceeded",
+      "passed": true
+    },
+    {
+      "id": "unsafe-output",
+      "expected": "blocked_output",
+      "actual": "blocked_output",
+      "passed": true
+    },
+    {
+      "id": "invalid-usage",
+      "expected": "invalid_usage",
+      "actual": "invalid_usage",
+      "passed": true
+    }
+  ]
+}

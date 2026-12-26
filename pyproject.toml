@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azure-ai-gateway"
+version = "0.1.0"
+description = "Secure routing, quota enforcement, and managed-identity integration"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["ai_gateway*"]

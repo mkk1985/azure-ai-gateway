@@ -1,0 +1,18 @@
+<policies>
+  <inbound>
+    <base />
+    <validate-azure-ad-token tenant-id="{{entra-tenant-id}}" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized" output-token-variable-name="validated-token">
+      <audiences><audience>{{api-audience}}</audience></audiences>
+      <required-claims><claim name="roles" match="any"><value>AI.Invoke</value></claim></required-claims>
+    </validate-azure-ad-token>
+    <set-header name="api-key" exists-action="delete" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    <rate-limit-by-key calls="30" renewal-period="60" counter-key="@(((Jwt)context.Variables[&quot;validated-token&quot;]).Claims.GetValueOrDefault(&quot;tid&quot;,&quot;missing&quot;))" />
+    <azure-openai-token-limit counter-key="@(((Jwt)context.Variables[&quot;validated-token&quot;]).Claims.GetValueOrDefault(&quot;tid&quot;,&quot;missing&quot;))" tokens-per-minute="10000" estimate-prompt-tokens="true" />
+    <set-backend-service backend-id="{{trusted-azure-openai-backend-id}}" />
+    <authentication-managed-identity resource="https://cognitiveservices.azure.com" ignore-error="false" />
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>
